@@ -1,4 +1,6 @@
 import { Request, Response, NextFunction } from "express";
+import { RequestValidationError } from "../errors/request-validation-error";
+
 export const errorHandler = (
   err: Error,
   req: Request,
