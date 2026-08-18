@@ -4,6 +4,6 @@ POST {{host}}/api/users/signup
 Content-Type: application/json
 
 {
-  "email": "er",
-  "password": "password123"
+  "email": "user",
+  "password": "pa"
 }
