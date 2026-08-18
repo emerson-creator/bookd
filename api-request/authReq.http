@@ -1,0 +1,9 @@
+@host = http://bookd.dev
+
+POST {{host}}/api/users/signup
+Content-Type: application/json
+
+{
+  "email": "usuario@test.com",
+  "password": "password123"
+}
