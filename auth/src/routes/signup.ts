@@ -1,6 +1,7 @@
 import express, { Request, Response } from "express";
 import { body, validationResult } from "express-validator";
 import { RequestValidationError } from "../../errors/request-validation-error";
+import { BadRequestError } from "../../errors/bad-request-error";
 import { User } from "../../models/users";
 
 const router = express.Router();
@@ -25,8 +26,13 @@ router.post(
 
     if (existingUser) {
       console.log("Email in use");
-      res.status(400).send({ errors: [{ message: "Email in use" }] });
+      throw new BadRequestError("Email in use");
     }
+
+    const user = User.build({ email, password });
+    await user.save();
+
+    res.status(201).send(user);
   },
 );
 
