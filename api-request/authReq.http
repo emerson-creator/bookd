@@ -7,3 +7,12 @@ Content-Type: application/json
   "email": "user",
   "password": "pa"
 }
+
+###
+POST http://localhost:3000/api/users/signup/addsd
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "password"
+}
