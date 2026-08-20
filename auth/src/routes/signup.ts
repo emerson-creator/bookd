@@ -1,10 +1,10 @@
 import express, { Request, Response } from "express";
 import jwt from "jsonwebtoken";
 import { body, validationResult } from "express-validator";
-import { RequestValidationError } from "../../errors/request-validation-error";
-import { BadRequestError } from "../../errors/bad-request-error";
-import { User } from "../../models/users";
-import { validateRequest } from "../../middlewares/validate-request";
+import { RequestValidationError } from "../errors/request-validation-error";
+import { BadRequestError } from "../errors/bad-request-error";
+import { User } from "../models/users";
+import { validateRequest } from "../middlewares/validate-request";
 
 const router = express.Router();
 
