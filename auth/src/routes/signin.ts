@@ -1,6 +1,10 @@
 import express, { Request, Response } from "express";
-import { body, validationResult } from "express-validator";
-import { RequestValidationError } from "../../errors/request-validation-error";
+import { User } from "../../models/users";
+import { body } from "express-validator";
+import { validateRequest } from "../../middlewares/validate-request";
+import { BadRequestError } from "../../errors/bad-request-error";
+import { Password } from "../../services/password";
+import jwt from "jsonwebtoken";
 
 const router = express.Router();
 
@@ -13,11 +17,34 @@ router.post(
       .notEmpty()
       .withMessage("You must supply a password"),
   ],
-  (req: Request, res: Response) => {
-    const errors = validationResult(req);
-    if (!errors.isEmpty()) {
-      throw new RequestValidationError(errors.array());
+  validateRequest,
+  async (req: Request, res: Response) => {
+    const { email, password } = req.body;
+
+    const existingUser = await User.findOne({ email }).exec();
+    if (!existingUser) {
+      throw new BadRequestError("Invalid credentials");
     }
+    const isMatch = await Password.compare(existingUser.password, password);
+    if (!isMatch) {
+      throw new BadRequestError("Invalid credentials");
+    }
+
+    // Generate JWT
+    const userJwt = jwt.sign(
+      {
+        id: existingUser.id,
+        email: existingUser.email,
+      },
+      process.env.JWT_KEY!,
+    );
+
+    // Store it on session object
+    req.session = {
+      jwt: userJwt,
+    };
+
+    res.status(200).send(existingUser);
   },
 );
 
