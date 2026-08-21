@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 22, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/puppy/Projects/bookd/client/pages/index.js"],"sourcesContent":["export default function Home() {\r\n  return (\r\n    <div>\r\n      <h1>Bookd</h1>\r\n    </div>\r\n  );\r\n}\r\n"],"names":["Home"],"mappings":";;;;;;AAAe,SAASA;IACtB,qBACE,qKAAC;kBACC,cAAA,qKAAC;sBAAG;;;;;;;;;;;AAGV"}}]
-}
