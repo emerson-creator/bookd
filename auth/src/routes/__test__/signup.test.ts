@@ -26,7 +26,7 @@ it("returns a 400 with an invalid password", async () => {
     .post("/api/users/signup")
     .send({
       email: "test@test.com",
-      password: "pass",
+      password: "p",
     })
     .expect(400);
 });
