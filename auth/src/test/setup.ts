@@ -2,8 +2,6 @@ import { MongoMemoryServer } from "mongodb-memory-server";
 import mongoose from "mongoose";
 import jwt from "jsonwebtoken";
 
-jest.setTimeout(60000);
-
 global.signin = async () => {
   // Build a JWT payload for a synthetic user used by authenticated tests.
   const payload = {
