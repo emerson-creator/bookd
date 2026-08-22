@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    /* Entrada y Salida */
+    "rootDir": "./src",
+    "outDir": "./build",
+
+    /* Compatibilidad de Módulos */
+    "target": "es2020",
+    "module": "commonjs",
+
+    /* Generación de Tipos (.d.ts) */
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+
+    /* Reglas Strict y Recomendaciones */
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src/**/*"]
+}
