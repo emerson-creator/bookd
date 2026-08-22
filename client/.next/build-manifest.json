@@ -1,0 +1,51 @@
+{
+  "polyfillFiles": [
+    "static/chunks/polyfills-42372ed130431b0a.js"
+  ],
+  "devFiles": [],
+  "lowPriorityFiles": [
+    "static/UtnYpsCRFqhIOA7BkQjDb/_buildManifest.js",
+    "static/UtnYpsCRFqhIOA7BkQjDb/_ssgManifest.js"
+  ],
+  "rootMainFiles": [],
+  "rootMainFilesTree": {},
+  "pages": {
+    "/": [
+      "static/chunks/webpack-5d23011b3a6ec3e3.js",
+      "static/chunks/framework-ff5b1472d313c06b.js",
+      "static/chunks/main-9159403669454c4e.js",
+      "static/chunks/pages/index-d0735da6434da572.js"
+    ],
+    "/_app": [
+      "static/chunks/webpack-5d23011b3a6ec3e3.js",
+      "static/chunks/framework-ff5b1472d313c06b.js",
+      "static/chunks/main-9159403669454c4e.js",
+      "static/css/ccf87d99aaf17eca.css",
+      "static/chunks/pages/_app-d375ffd6e143f357.js"
+    ],
+    "/_error": [
+      "static/chunks/webpack-5d23011b3a6ec3e3.js",
+      "static/chunks/framework-ff5b1472d313c06b.js",
+      "static/chunks/main-9159403669454c4e.js",
+      "static/chunks/pages/_error-24de5516728053db.js"
+    ],
+    "/auth/signin": [
+      "static/chunks/webpack-5d23011b3a6ec3e3.js",
+      "static/chunks/framework-ff5b1472d313c06b.js",
+      "static/chunks/main-9159403669454c4e.js",
+      "static/chunks/pages/auth/signin-2c2cdab3a2420310.js"
+    ],
+    "/auth/signout": [
+      "static/chunks/webpack-5d23011b3a6ec3e3.js",
+      "static/chunks/framework-ff5b1472d313c06b.js",
+      "static/chunks/main-9159403669454c4e.js",
+      "static/chunks/pages/auth/signout-20729b12ecc7c38f.js"
+    ],
+    "/auth/signup": [
+      "static/chunks/webpack-5d23011b3a6ec3e3.js",
+      "static/chunks/framework-ff5b1472d313c06b.js",
+      "static/chunks/main-9159403669454c4e.js",
+      "static/chunks/pages/auth/signup-271beb9a0460a82c.js"
+    ]
+  }
+}
