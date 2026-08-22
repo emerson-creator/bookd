@@ -1,8 +1,7 @@
 import express, { Request, Response } from "express";
 import { User } from "../models/users";
 import { body } from "express-validator";
-import { validateRequest } from "../middlewares/validate-request";
-import { BadRequestError } from "../errors/bad-request-error";
+import { validateRequest, BadRequestError } from "@bookdd/common";
 import { Password } from "../services/password";
 import jwt from "jsonwebtoken";
 
