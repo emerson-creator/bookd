@@ -11,6 +11,7 @@ export default function SignUp() {
     url: "/api/users/signup",
     method: "post",
     body: { email, password },
+    onSuccess: () => Router.push("/"),
   });
 
   const handleSubmit = async (e) => {
