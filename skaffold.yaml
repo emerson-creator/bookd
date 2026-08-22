@@ -16,7 +16,7 @@ build:
         manual:
           - src: "src/**/*.ts"
             dest: .
-    - image: emerald/bookd-client
+    - image: emersonic/bookd-client
       context: ./client
       docker:
         dockerfile: Dockerfile
