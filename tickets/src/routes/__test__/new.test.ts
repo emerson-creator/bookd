@@ -1,5 +1,6 @@
 import request from "supertest";
 import { app } from "../../app";
+import { Ticket } from "../../models/ticket";
 
 it("has a route handler listening to /api/tickets for post requests", async () => {
   const response = await request(app).post("/api/tickets").send({});
@@ -50,18 +51,21 @@ it("returns an error if an invalid price is provided", async () => {
 
 it("creates a ticket with valid inputs", async () => {
   // add in a check to make sure a ticket was saved
-  let tickets = await request(app).get("/api/tickets").send();
-  expect(tickets.body.length).toEqual(0);
+  let tickets = await Ticket.find({});
+  expect(tickets).toHaveLength(0);
 
-  const title = "asldkfj";
+  await request(app)
+    .post("/api/tickets")
+    .set("Cookie", global.signin())
+    .send({
+      title: "asldkfj",
+      price: 20,
+    })
+    .expect(201);
 
-  await request(app).post("/api/tickets").set("Cookie", global.signin()).send({
-    title,
-    price: 10,
-  });
-
-  tickets = await request(app).get("/api/tickets").send();
-  expect(tickets.body.length).toEqual(1);
-  expect(tickets.body[0].price).toEqual(10);
-  expect(tickets.body[0].title).toEqual(title);
+  tickets = await Ticket.find({});
+  expect(tickets).toHaveLength(1);
+  expect(tickets[0].price).toEqual(20);
+  expect(tickets[0].title).toEqual("asldkfj");
+  expect(tickets[0].userId).toEqual("idjafk3kq");
 });

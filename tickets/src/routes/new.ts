@@ -1,6 +1,8 @@
 import express, { Request, Response } from "express";
 import { requireAuth, validateRequest } from "@bookdd/common";
 import { body } from "express-validator";
+import { Ticket } from "../models/ticket";
+
 const router = express.Router();
 
 router.get(
@@ -14,7 +16,14 @@ router.get(
   ],
   validateRequest,
   (req: Request, res: Response) => {
-    res.sendStatus(200);
+    const { title, price } = req.body;
+    const ticket = Ticket.build({
+      title,
+      price,
+      userId: req.currentUser!.id,
+    });
+    ticket.save();
+    res.status(201).send(ticket);
   },
 );
 
