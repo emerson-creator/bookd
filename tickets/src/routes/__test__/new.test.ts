@@ -1,6 +1,7 @@
 import request from "supertest";
 import { app } from "../../app";
 import { Ticket } from "../../models/ticket";
+import jwt from "jsonwebtoken";
 
 it("has a route handler listening to /api/tickets for post requests", async () => {
   const response = await request(app).post("/api/tickets").send({});
@@ -54,9 +55,11 @@ it("creates a ticket with valid inputs", async () => {
   let tickets = await Ticket.find({});
   expect(tickets).toHaveLength(0);
 
+  const cookie = global.signin();
+
   await request(app)
     .post("/api/tickets")
-    .set("Cookie", global.signin())
+    .set("Cookie", cookie)
     .send({
       title: "asldkfj",
       price: 20,
@@ -67,5 +70,12 @@ it("creates a ticket with valid inputs", async () => {
   expect(tickets).toHaveLength(1);
   expect(tickets[0].price).toEqual(20);
   expect(tickets[0].title).toEqual("asldkfj");
-  expect(tickets[0].userId).toEqual("idjafk3kq");
+
+  const cookieValue = cookie[0].split("=")[1];
+  const payload = JSON.parse(
+    Buffer.from(cookieValue, "base64").toString("utf8"),
+  );
+  const { id } = jwt.decode(payload.jwt) as { id: string };
+
+  expect(tickets[0].userId).toEqual(id);
 });

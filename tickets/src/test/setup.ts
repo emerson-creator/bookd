@@ -7,7 +7,7 @@ jest.setTimeout(30000);
 global.signin = () => {
   // Build a JWT payload. { id, email }
   const payload = {
-    id: "idjafk3kq",
+    id: new mongoose.Types.ObjectId().toHexString(),
     email: "test@test.com",
   };
   // Create the JWT!

@@ -5,6 +5,7 @@ import { errorHandler, NotFoundError, currentUser } from "@bookdd/common";
 import { newRouter } from "./routes/new";
 import { showTicketRouter } from "./routes/show";
 import { indexTicketRouter } from "./routes/index";
+import { updateTicketRouter } from "./routes/update";
 
 const app = express();
 app.set("trust proxy", true);
@@ -20,6 +21,7 @@ app.use(currentUser);
 app.use(newRouter);
 app.use(showTicketRouter);
 app.use(indexTicketRouter);
+app.use(updateTicketRouter);
 
 app.all("*", async (req, res, next) => {
   throw new NotFoundError();
