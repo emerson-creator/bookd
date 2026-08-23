@@ -1,8 +1,8 @@
 import express from "express";
 import "express-async-errors";
 import cookieSession from "cookie-session";
-import { errorHandler } from "@bookdd/common";
-import { NotFoundError } from "@bookdd/common";
+import { errorHandler, NotFoundError, currentUser } from "@bookdd/common";
+import { newRouter } from "./routes/new";
 
 const app = express();
 app.set("trust proxy", true);
@@ -13,6 +13,9 @@ app.use(
     secure: process.env.NODE_ENV !== "test",
   }),
 );
+
+app.use(currentUser);
+app.use(newRouter);
 
 app.all("*", async (req, res, next) => {
   throw new NotFoundError();

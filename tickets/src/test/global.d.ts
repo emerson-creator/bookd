@@ -9,5 +9,5 @@ declare global {
     }
   }
 
-  var signin: () => Promise<string[]>;
+  var signin: () => string[];
 }
