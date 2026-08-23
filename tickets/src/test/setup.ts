@@ -44,11 +44,12 @@ beforeEach(async () => {
 });
 
 afterAll(async () => {
-  if (mongo) {
-    await mongo.stop();
+  if (mongoose.connection.readyState !== 0) {
+    await mongoose.connection.close();
+    await mongoose.disconnect();
   }
 
-  if (mongoose.connection.readyState !== 0) {
-    await mongoose.disconnect();
+  if (mongo) {
+    await mongo.stop();
   }
 });
