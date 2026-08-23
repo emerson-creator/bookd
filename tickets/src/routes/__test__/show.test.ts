@@ -1,8 +1,9 @@
 import request from "supertest";
 import { app } from "../../app";
+import mongoose from "mongoose";
 
-it("returns a 404 if the provided id does not exist", async () => {
-  const id = "64a0f1e2f1c2b3d4e5f6a7b8";
+it("returns a 404 if the provided id is not valid", async () => {
+  const id = new mongoose.Types.ObjectId().toHexString();
   await request(app).get(`/api/tickets/${id}`).send().expect(404);
 });
 

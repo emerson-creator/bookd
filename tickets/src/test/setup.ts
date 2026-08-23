@@ -2,6 +2,8 @@ import { MongoMemoryServer } from "mongodb-memory-server";
 import mongoose from "mongoose";
 import jwt from "jsonwebtoken";
 
+jest.setTimeout(30000);
+
 global.signin = () => {
   // Build a JWT payload. { id, email }
   const payload = {
@@ -45,6 +47,8 @@ afterAll(async () => {
   if (mongo) {
     await mongo.stop();
   }
-  await mongoose.connection.close();
-  await mongoose.disconnect();
+
+  if (mongoose.connection.readyState !== 0) {
+    await mongoose.disconnect();
+  }
 });

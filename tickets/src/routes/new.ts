@@ -5,8 +5,8 @@ import { Ticket } from "../models/ticket";
 
 const router = express.Router();
 
-router.get(
-  "/api/tickets/new",
+router.post(
+  "/api/tickets",
   requireAuth,
   [
     body("title").not().isEmpty().withMessage("Title is required"),
@@ -15,14 +15,14 @@ router.get(
       .withMessage("Price must be greater than 0"),
   ],
   validateRequest,
-  (req: Request, res: Response) => {
+  async (req: Request, res: Response) => {
     const { title, price } = req.body;
     const ticket = Ticket.build({
       title,
       price,
       userId: req.currentUser!.id,
     });
-    ticket.save();
+    await ticket.save();
     res.status(201).send(ticket);
   },
 );
