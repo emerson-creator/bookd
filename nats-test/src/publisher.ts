@@ -1,5 +1,5 @@
 import nats = require("node-nats-streaming");
-
+console.clear();
 const stan = nats.connect("bookd", "abc", {
   url: "nats://localhost:4222",
 });
