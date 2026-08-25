@@ -9,10 +9,19 @@ const stan = nats.connect("bookd", "123", {
 stan.on("connect", () => {
   console.log("Listener connected to NATS");
 
-  const subscription = stan.subscribe("books");
+  stan.on("close", () => {
+    console.log("NATS connection closed");
+    process.exit();
+  });
+
+  const options = stan.subscriptionOptions().setManualAckMode(true);
+  const subscription = stan.subscribe("books", options);
 
   subscription.on("message", (msg: Message) => {
     const data = msg.getData();
     console.log(`Received a message: ${data}`);
   });
 });
+
+process.on("SIGINT", () => stan.close());
+process.on("SIGTERM", () => stan.close());
