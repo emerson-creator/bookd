@@ -1,5 +1,6 @@
 import nats = require("node-nats-streaming");
 import { Message } from "node-nats-streaming";
+import { Stan } from "node-nats-streaming";
 console.clear();
 
 const stan = nats.connect("bookd", "123", {
