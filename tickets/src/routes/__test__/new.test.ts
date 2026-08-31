@@ -2,6 +2,9 @@ import request from "supertest";
 import { app } from "../../app";
 import { Ticket } from "../../models/ticket";
 import jwt from "jsonwebtoken";
+import { natsWrapper } from "../../nats-wrapper";
+
+jest.mock("../../nats-wrapper");
 
 it("has a route handler listening to /api/tickets for post requests", async () => {
   const response = await request(app).post("/api/tickets").send({});
@@ -78,4 +81,21 @@ it("creates a ticket with valid inputs", async () => {
   const { id } = jwt.decode(payload.jwt) as { id: string };
 
   expect(tickets[0].userId).toEqual(id);
+});
+
+it("publishes an event", async () => {
+  const cookie = global.signin();
+  const natsClient = (await import("../../nats-wrapper")).natsWrapper.client;
+  const publishSpy = jest.spyOn(natsClient, "publish");
+
+  await request(app)
+    .post("/api/tickets")
+    .set("Cookie", cookie)
+    .send({
+      title: "asldkfj",
+      price: 20,
+    })
+    .expect(201);
+
+  expect(publishSpy).toHaveBeenCalled();
 });
