@@ -16,7 +16,7 @@ stan.on("connect", () => {
   });
 
   const options = stan.subscriptionOptions().setManualAckMode(true);
-  const subscription = stan.subscribe("books", options);
+  const subscription = stan.subscribe("ticket:created", options);
 
   subscription.on("message", (msg: Message) => {
     const data = msg.getData();

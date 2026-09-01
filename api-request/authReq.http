@@ -1,18 +1,31 @@
 @host = https://bookd.dev
+@session = eyJqd3QiOiJleUpoYkdjaU9pSklVekkxTmlJc0luUjVjQ0k2SWtwWFZDSjkuZXlKcFpDSTZJalpoT1RabFpEazJaalEzTm1WaU5XWXhZbUptWkRjNVlTSXNJbVZ0WVdsc0lqb2lkWE5sY2pJek5EWXpRR1Y0WVcxd2JHVXhMbU52YlNJc0ltbGhkQ0k2TVRjNE9ESTNOakV4T1gwLlB3LURyYUxwWF9wcHFQT1RxdXF1aDBYeGd4WVJ4LWtra3UxYW11Z3RpY2cifQ==
 
-POST {{host}}/api/users/signup
-Content-Type: application/json
-
-{
-  "email": "user",
-  "password": "pa"
-}
-
-###
+### Signup para generar la cookie de sesión
 POST {{host}}/api/users/signup
 Content-Type: application/json
 
 {
   "email": "user23463@example1.com",
   "password": "password"
+}
+
+### Crear un ticket autenticado
+POST {{host}}/api/tickets
+Content-Type: application/json
+Cookie: session={{session}}
+
+{
+  "title": "Ticket de prueba",
+  "price": 50
+}
+
+### Ejemplo usando otra sesión y un ticket distinto
+POST {{host}}/api/tickets
+Content-Type: application/json
+Cookie: session={{session}}
+
+{
+  "title": "Second ticket",
+  "price": 99.99
 }
